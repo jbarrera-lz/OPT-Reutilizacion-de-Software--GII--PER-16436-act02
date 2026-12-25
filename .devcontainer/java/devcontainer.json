@@ -1,0 +1,22 @@
+{
+    "name": "unir-actividad-02",
+    "dockerComposeFile": [
+        "../../Docker/docker-compose.java.yaml"
+    ],
+    "service": "app",
+    "workspaceFolder": "/workspace",
+    "remoteUser": "root",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "redhat.vscode-yaml",
+                "vscjava.vscode-java-pack",
+                "oracle.oracle-java",
+                "redhat.java",
+                "jebbs.plantuml"
+            ]
+        }
+    },
+
+    "postCreateCommand": "cd /workspace/.devcontainer/java; chmod +x -v post-create.sh; ./post-create.sh"
+}
