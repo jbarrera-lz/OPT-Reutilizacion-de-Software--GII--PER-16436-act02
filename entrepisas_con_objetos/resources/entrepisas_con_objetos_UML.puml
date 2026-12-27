@@ -1,0 +1,39 @@
+
+@startuml
+title Diagrama de clases - Patrón Adapter (usando Objetos)
+
+package telescopio_clase {
+
+    class Cliente {
+        +main(args: String[]): void
+    }
+
+    class AdaptadorAcutalesAMesonios {
+        -loc_: LocalizadorAcutal
+        +AdaptadorAcutalesAMesonios(): void
+        +ubicarPlanares(): void
+        +ubicarGranulos(): void
+        +ubicarSemicuantos(): void
+    }
+
+    class LocalizadorMesonesio {
+        +ubicarPlanares(): void
+        +ubicarGranulos(): void
+        +ubicarSemicuantos(): void
+    }
+
+    class LocalizadorAcutal {
+        +LocalizadorAcutal()
+        +ajustarAlfas(): void
+        +ajustarGammas(): void
+    }
+
+    Cliente ..> AdaptadorAcutalesAMesonios : utiliza
+
+    AdaptadorAcutalesAMesonios --|> LocalizadorMesonesio : herencia
+
+    AdaptadorAcutalesAMesonios *-- LocalizadorAcutal : contiene
+
+}
+
+@enduml
