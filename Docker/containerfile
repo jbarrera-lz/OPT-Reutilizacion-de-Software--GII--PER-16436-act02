@@ -1,0 +1,24 @@
+# syntax=docker/dockerfile:1
+
+ARG _dev_image_="docker.io/openjdk:28-ea-trixie"
+
+#################################
+###     development stage     ###
+#################################
+FROM ${_dev_image_} AS development
+ARG _dev_image_
+
+LABEL org.label-schema.schema-version='1.0'
+LABEL base.image='${_dev_image_}'
+
+#--- Installing packages
+RUN <<PACKAGES
+apt update;
+apt install -y maven;
+rm -rf /var/lib/apt/lists/*;
+PACKAGES
+#---
+
+
+EXPOSE 50000/tcp
+ENV APP_PORT=50000
